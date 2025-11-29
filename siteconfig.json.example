@@ -1,0 +1,19 @@
+{
+    "hostWeb": "0.0.0.0",
+    "hostApp": "0.0.0.0",
+    "portWeb": 8123,
+    "portDev": 8124,
+    "debugWeb": false,
+    "debugApp": false,
+    "appName": "NINCHTool",
+    "appFullName": "Nintendo Channel Data Tool",
+    "copyright": 2025,
+    "dbHost": "host",
+    "dbName": "name",
+    "dbUser": "user",
+    "dbPass": "pass",
+    "dbPort": 3306,
+    "file_path": ".",
+    "make_info": true,
+    "production": true
+}

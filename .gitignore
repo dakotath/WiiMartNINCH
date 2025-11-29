@@ -1,0 +1,17 @@
+*.mo
+*.info
+*.zip
+*.LZ
+*.bak
+covers/
+dlVideos/
+dlThumbs/
+gametdb/
+thumbs/*
+__pycache__
+*.nds-output.bin
+*.nds
+*.bin
+*.mp4
+siteconfig.json
+videoDownloader.py

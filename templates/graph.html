@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    {% include "bootstrap.html" %}
+    {% include "chartStyle.html" %}
+    {% include "header.html" %}
+</head>
+
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold text-center">{{ appConfig["appFullName"] }} User Analytics</h2>
+    <div class="row g-4 justify-content-center">
+
+        <!-- Gender Chart -->
+        <h2 class="mb-4 fw-bold">Global Title Data</h2><hr>
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Gender Distribution</div>
+                <canvas id="chartGender" class="chart-canvas mx-auto"></canvas>
+            </div>
+        </div>
+
+        <!-- Average Appeal -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Appeal: Gamers vs Everyone</div>
+                <canvas id="chartAppeal" class="chart-canvas mx-auto"></canvas>
+            </div>
+        </div>
+
+        <!-- Average Mood -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Mood: Casual vs Hardcore</div>
+                <canvas id="chartMood" class="chart-canvas mx-auto"></canvas>
+            </div>
+        </div>
+
+        <!-- Average Player Style -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Playstyle: Alone vs With Friends</div>
+                <canvas id="chartPlaystyle" class="chart-canvas mx-auto"></canvas>
+            </div>
+        </div>
+
+        <!-- Average Age -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Average Age</div>
+                <h1 id="avgAge">--</h1>
+            </div>
+        </div>
+
+        <!-- Average Rating -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Average Rating</div>
+                <h1 id="avgRating">--%</h1>
+            </div>
+        </div>
+
+        <!-- Average Playtime -->
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Average Playtime</div>
+                <h1 id="avgPlaytime">-- Mins</h1>
+            </div>
+        </div>
+
+        <!-- Pop Title Playtime -->
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Most Popular Title</div>
+                <h1 id="popTitle">????</h1>
+            </div>
+        </div>
+
+        <!-- Number of TitleInfo files -->
+        <h2 class="mb-4 fw-bold">System Information</h2><hr>
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Software Info Count <div id="titleInfoSize">?? Bytes</div></div>
+                <h1 id="titleInfoCount">????</h1>
+            </div>
+        </div>
+
+        <!-- Number of Movie files -->
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Movie File Count <div id="movieSize">?? Bytes</div></div>
+                <h1 id="movieCount">????</h1>
+            </div>
+        </div>
+
+        <!-- Number of thumbnail files -->
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Thumbnail File Count <div id="thumbSize">?? Bytes</div></div>
+                <h1 id="thumbnailCount">????</h1>
+            </div>
+        </div>
+
+        <!-- Site Access Level -->
+        <div class="col-4 col-md-4 col-lg-3">
+            <div class="chart-card">
+                <div class="chart-title">Site Access Level</div>
+                <h1>{{ user["accessLevel"] }}</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ---- Function to refresh stats from API ---- */
+function refreshStats() {
+    $.getJSON("/API/stats", function(stats) {
+
+        // Gender donut
+        buildDonutChart("chartGender",
+            ["Male", "Female"],
+            [stats.percentageOfMaleUsers, stats.percentageOfFemaleUsers],
+            ["#0d6efd", "#e83e8c"]
+        );
+
+        // Appeal donut
+        buildDonutChart("chartAppeal",
+            ["Gamers", "Everyone"],
+            [stats.appealGamers, stats.appealEveryone],
+            ["#6610f2", "#6f42c1"]
+        );
+
+        // Mood donut
+        buildDonutChart("chartMood",
+            ["Casual", "Hardcore",],
+            [stats.moodCasual, stats.moodHardcore],
+            ["#1066f2", "#426fc1"]
+        );
+
+        // Playstyle donut
+        buildDonutChart("chartPlaystyle",
+            ["Alone", "With Friends"],
+            [stats.playedwith_alone, stats.playedwith_friends],
+            ["#f26610", "#c16f42"]
+        );
+
+        // Update numeric values
+        $("#avgAge").text(stats.averageAge.toFixed(0));
+        $("#avgRating").text(stats.averageRating.toFixed(2) + "%");
+        $("#avgPlaytime").text(stats.averagePlaytime.toFixed(0) + " Mins");
+        $("#popTitle").text(stats.mostPopTitle);
+        $("#titleInfoCount").text(stats.infoFiles); $("#titleInfoSize").text(stats.infoFilesSize); 
+        $("#movieCount").text(stats.movieFiles); $("#movieSize").text(stats.movieFilesSize); 
+        $("#thumbnailCount").text(stats.thumbnailFiles); $("#thumbSize").text(stats.thumbnailFilesSize); 
+    });
+}
+
+/* ---- Auto-refresh every 1 second ---- */
+setInterval(refreshStats, 1000);
+
+/* ---- Load immediately on page load ---- */
+refreshStats();
+
+</script>
+
+</body>
+</html>

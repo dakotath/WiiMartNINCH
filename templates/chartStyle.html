@@ -1,0 +1,63 @@
+<style>
+    /* Force circular graphs to 128 x 128 px */
+    .chart-canvas {
+        width: 128px !important;
+        height: 128px !important;
+    }
+
+    .chart-card {
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: transform .2s ease, box-shadow .2s ease;
+        text-align: center;
+    }
+
+    .chart-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .chart-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+</style>
+<script>
+let charts = {}; // store chart instances
+
+/* ---- Chart Builder ---- */
+function buildDonutChart(canvasId, labels, data, colors) {
+    const ctx = document.getElementById(canvasId);
+
+    if (!charts[canvasId]) {
+        // Create new chart
+        charts[canvasId] = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: colors,
+                    borderColor: "#fff",
+                    borderWidth: 2,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: false,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                cutout: "55%"
+            }
+        });
+    } else {
+        // Update existing chart
+        charts[canvasId].data.datasets[0].data = data;
+        charts[canvasId].update();
+    }
+}
+</script>

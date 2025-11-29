@@ -1,0 +1,141 @@
+<!-- Video Uploade Modal -->
+{# Check that user has valid permissions #}
+{% if user["canUploadVideos"] %}
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Understood</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Video Modal -->
+<div class="modal fade" id="editVideoModal" tabindex="-1" aria-labelledby="editVideoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editVideoModalLabel">Edit Video</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editVideoForm">
+        <input type="hidden" id="editVideoId">
+            <div class="mb-3">
+                <label for="editVideoTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="editVideoTitle" required>
+            </div>
+            <div class="mb-3">
+                <label for="editVideoRating" class="form-label">Rating ID</label>
+                <input type="text" class="form-control" id="editVideoRating" required>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="editVideoIsNew">
+                <label class="form-check-label" for="editVideoIsNew">New</label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="editVideoShowOnPopular">
+                <label class="form-check-label" for="editVideoShowOnPopular">Show on popular</label>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveVideoChanges">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<!-- Your account does not permit video uploads -->
+{% endif %}
+
+{# Show if user can manage DS demos #}
+{% if user["canManageDSDemos"] %}
+<!-- Edit Demo Modal -->
+<div class="modal fade" id="editDemoModal" tabindex="-1" aria-labelledby="editDemoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editDemoModalLabel">Edit Demo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editDemoForm">
+        <input type="hidden" id="editDemoId">
+            <div class="mb-3">
+                <label for="editDemoTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="editDemoTitle" required>
+            </div>
+            <div class="mb-3">
+                <label for="editDemoSubitle" class="form-label">Subtitle</label>
+                <input type="text" class="form-control" id="editDemoSubtitle" required>
+            </div>
+            <div class="mb-3">
+                <label for="editDemoRating" class="form-label">Rating ID</label>
+                <input type="text" class="form-control" id="editDemoRating" required>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="editDemoIsNew">
+                <label class="form-check-label" for="editDemoIsNew">New</label>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveDemoChanges">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Demo Modal -->
+<div class="modal fade" id="uploadDemoModal" tabindex="-1" aria-labelledby="uploadDemoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editDemoModalLabel">Upload Demo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadDemoForm" enctype="multipart/form-data" method="post", action="/API/uploadDemo">
+        <input type="hidden" id="uploadDemoId">
+            <div class="mb-3">
+                <label for="uploadDemoTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="uploadDemoTitle" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="uploadDemoTitle" class="form-label">Subtitle</label>
+                <input type="text" class="form-control" id="uploadDemoTitle" name="subtitle" required>
+            </div>
+            <div class="mb-3">
+                <label for="uploadDemoRating" class="form-label">Rating ID</label>
+                <input type="text" class="form-control" id="uploadDemoRating" name="rating" required>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="uploadDemoIsNew" name="isNew">
+                <label class="form-check-label" for="uploadDemoIsNew">New</label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-control" type="file" id="demoROMFile" name="ROMFile">
+                <label class="form-label" for="demoROMFile">ROM File</label>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <input type="submit" class="btn btn-primary" id="uploadDemoBtn" value="Upload Demo">
+              </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

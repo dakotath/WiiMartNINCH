@@ -1,0 +1,38 @@
+{% include "modals.html" %}
+{# Main Navigational Bar #}
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">{{ appConfig["appName"] }}</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link {% if url_for(request.endpoint) == '/' %}active{% endif %}" aria-current="page" href="/">Home</a></li>
+
+        {# Check to see if user is admin, if so, show admin tools #}
+        {% if user["hasAdminTools"] %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Admin Tools
+          </a>
+          <ul class="dropdown-menu">
+            {% if user["accessLevel"] == "Admin" %}
+                {% if user["canManageUsers"] %}<li><a class="dropdown-item {% if url_for(request.endpoint) == '/UserManager' %}active{% endif %}" href="/UserManager">User Manager</a></li>{% endif %}
+                {% if user["canManageVideos"] %}<li><a class="dropdown-item {% if url_for(request.endpoint) == '/VideoManager' %}active{% endif %}" href="/VideoManager">Video Manager</a></li>{% endif %}
+                {% if user["canManageRecommendations"] %}<li><a class="dropdown-item {% if url_for(request.endpoint) == '/RecommendationsManager' %}active{% endif %}" href="/RecommendationsManager">Recommendations Manager</a></li>{% endif %}
+                {% if user["canManageDSDemos"] %}<li><a class="dropdown-item {% if url_for(request.endpoint) == '/DSDemoManager' %}active{% endif %}" href="/DSDemoManager">DS Demo Manager</a></li>{% endif %}
+                {% if user["canManageDSDemos"] %}<li><a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#uploadDemoModal">DS Demo Uploader</a></li>{% endif %}
+            {% endif %}
+          </ul>
+        </li>
+        {% endif %}
+      </ul>
+      {# Check if we should have a search bar #}
+      {% if searchBar %}
+        <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="{{ searchText }}" aria-label="Search"/>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      {% endif %}
+    </div>
+    </div>
+</nav>
