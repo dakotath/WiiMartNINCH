@@ -1,4 +1,4 @@
-# Nintendo USA Youtube API: https://www.googleapis.com/youtube/v3/search?key=AIzaSyAzTlzJ_YjwEWjxKXLcwOJVwiCgHVo0s5A&channelId=UCGIY_O-8vW4rfX98KlMkvRg&part=snippet,id&order=date&maxResults=10&type=video
+# Nintendo USA Youtube API: This was mistakenly a published key, womp womp bish I rotated it
 # port 8072 for ninch
 from flask import Flask, request, Response, send_file
 import random
